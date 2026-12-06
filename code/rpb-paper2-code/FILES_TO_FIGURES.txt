@@ -1,0 +1,114 @@
+=== Manuscript v16 numbering (current; release v1.1) ===
+Fig. 1  Study framework ............ minis.py -> framework.py -> rend1.py framework
+Fig. 2  Reconstructed surfaces ..... figs_rev.py (training runs marked)          [was Fig. 4]
+Fig. 3  Delta-eta_T vs lean loading  fig_dT.py ; fig_dT_plot.py                   [was Fig. 5]
+Fig. 4  SHAP importance ............ figs_new.py (Fig_shap)                       [was Fig. 3]
+Fig. 5  Runs in biomethane window .. run_levelset.py -> figs2.py                  [was Fig. 8]
+Fig. 6  Window map (seed 0) ........ figs_rev.py                                  [was Fig. 9]
+Fig. 7  Parity + residuals (CV) .... models_cv.py -> fig_pr.py                    [was Fig. 2]
+Fig. 8  Held-out prediction (NEW) .. run_holdout.py -> fig_holdout_v16.py (reads results_seed_level/ho_eta_*.csv)
+Fig. 9  Extrapolation .............. run_extrap.py -> figs2.py                    [was Fig. 10]
+Fig. S7 Learning curves (reconstruction) run_full.py + summarise.py -> figs2.py  [was Fig. 6]
+Fig. S8 Recovery matrix ............ figs2.py                                     [was Fig. 7]
+Table 7 Runs required .............. analyse_v2.py + analyse_holdout.py          [was Table 9]
+Table 8 Window, held-out (NEW) ..... analyse_holdout.py (ho_pur_summary: ba within 0.01 of Pool-all at that and every larger n)
+Table 9 Model performance (CV) ..... models_cv.py, tuned_cv.py                    [was Table 8]
+Tables S4(b), S6 ................... run_holdout.py -> analyse_holdout.py
+Section 4.1 cell counts and 2x2 corner values: computed from replicate means (common.load) at G=25, QL=0.2, N=700.
+The numbering below refers to earlier manuscript versions.
+
+RPB Paper 2 (design sufficiency benchmark) - which script makes which figure or table
+====================================================================================
+All scripts are in code/ and must be run from inside code/.
+Input data : ../data/RPB_2_runs_EXP_data.xlsx  (not included; place it there yourself)
+Outputs    : numbers -> ../results/ , figures -> ../figures/  (created automatically)
+Absorbent names: MEA30, MEA24/PZ6, MEA18/PZ12, MDEA24/PZ6   (responses: eta, lnkga)
+
+MAIN-TEXT FIGURES
+-----------------
+Fig. 1  Study framework ............ minis.py -> framework.py -> rend1.py framework
+                                     (framework.html uses common.css and gen.py; rend1.py needs
+                                      playwright + Chrome, env CHROME = path to the browser)
+Fig. 2  Parity + residuals (CV) .... models_cv.py -> fig_pr.py
+Fig. 3  SHAP importance ............ figs_new.py  (Fig_shap; also writes shap_mean_abs.csv)
+Fig. 4  Reconstructed surfaces ..... figs_new.py  (Fig_surfaces)
+Fig. 5  Delta-eta_T vs lean loading  fig_dT.py (computes dT.npy and plots) ; fig_dT_plot.py re-plots from dT.npy
+Fig. 6  Learning curves ............ run_full.py + summarise.py -> figs2.py  (Fig2_learning_curves)
+Fig. 7  Recovery matrix ............ run_full.py + run_levelset.py + summarise.py -> figs2.py  (Fig3_recovery_matrix)
+Fig. 8  Runs in biomethane window .. run_levelset.py -> figs2.py  (Fig6_feasible_window)
+Fig. 9  Window map (seed 0) ........ figs_new.py  (Fig_window_map; also writes window_map_summary.csv)
+                                     wm_check.py = numerical check of the window-map counts
+Fig. 10 Extrapolation .............. run_extrap.py -> figs2.py  (Fig7_extrapolation)
+
+SUPPLEMENTARY FIGURES
+---------------------
+Fig. S1 Model x design matrix ...... run_models.py -> figs2.py  (FigS1_model_matrix)
+Fig. S2 Workflow mosaic ............ figS2_workflow_mosaic.py   (needs ../results/sel_points.json, see MISSING)
+Fig. S3 Raincloud of scores ........ figs2.py  (Fig4_raincloud)
+Fig. S4 Parallel coordinates ....... figs2.py  (Fig5_parallel_coordinates; needs sel_points.json, see MISSING)
+Fig. S5 Efficiency boxplot ......... figS5_boxplot.py
+
+TABLES
+------
+Table 8  CV accuracy, tuned models, GPR coverage ... models_cv.py (cv_metrics*.csv), tuned_cv.py (cv_tuned.csv, gpr_coverage.csv)
+Table 9  Runs needed per objective ................. run_full.py, run_levelset.py -> summarise.py (runs_needed.csv)
+Table S1 L* recovery; MDEA rows .................... summarise.py ; tableS1_mdea_lstar_replay.py (replay_mdea_L.csv, uses ../results/dopt.json from run_full.py)
+Table S2 Leakage check (rmse vs rmse_ho) ........... from eta_*.csv (run_full.py); builder script MISSING
+Table S3 Threshold sensitivity ..................... from runs_needed.csv / ls_*.csv; builder script MISSING
+RSM adequacy note (Methods) ........................ rsm_check.py
+
+SHARED MODULES
+--------------
+common.py   data loading, grid indexing, design generators (OFAT, BBD, FCCD, half-FCCD, D-optimal), metrics
+p2lib.py    data loading and model helpers used by models_cv.py, tuned_cv.py, figs_new.py, fig_dT.py, wm_check.py
+style.py    matplotlib style;  common.css / gen.py   HTML styling for Fig. 1
+pilot.py    small pilot run used to set the benchmark settings (not in the paper)
+
+SUPERSEDED (earlier v8 schematics, kept for transparency; not used in the final manuscript)
+fig1_io_v8.py, fig2_flow_v8.py
+
+REVISION v11 (added scripts)
+---------------------------
+run_full_v2.py        replay as run_full.py plus error on unselected conditions, error vs unused replicate,
+                      cell-wise reversal at each loading extreme  -> ../results/v2_eta_<absorbent>.csv
+run_levelset_v2.py    window replay plus scoring on all conditions / unqueried conditions, TP/FN/FP
+                      -> ../results/v2_ls_<absorbent>.csv
+analyse_v2.py         Table 9 (new columns), Table S1 (continued a, b), Table S4, data for Fig. S6
+figS6_error_definitions.py   Fig. S6 (three error definitions)
+calib.py              GPR calibration against single runs and replicate means (Section 3.2)
+figs_rev.py           Fig. 4 and Fig. 9 with training runs marked
+run_ls_sens.py        Table S5 (threshold 97.0/97.5/98.0 mol%, band 0/0.3/0.6/0.9 mol%; 30 seeds)
+graphical_abstract.py Graphical abstract
+Fig. 1 PDF: render framework.html as a single page (rend1.py; page height = figure height).
+
+REVISION v12 (added scripts)
+---------------------------
+run_holdout.py        common held-out test set fixed before selection (eta: 49 conditions; window: stratified 20%)
+                      -> ../results/ho_<eta|pur>_<absorbent>.csv
+analyse_holdout.py    Table S6 (efficiency, paired comparison) and Table S4 (continued, b) (window, pooled counts)
+lnkga_fixed.py        ln KGa pass rates of the fixed designs (Table S1)
+calib.py              GPR calibration (Section 3.2); tuned_cv.py no longer computes coverage
+results_seed_level/   seed-level outputs behind Tables 9, S1, S4-S6 and Figs. 6-8, S6 (no raw run data)
+
+RUN ORDER
+---------
+1. python run_full.py eta <absorbent> 0 100      (repeat for each absorbent; also with lnkga)
+   python run_levelset.py <absorbent> 0 100
+   python run_extrap.py 0 100
+   python run_models.py <absorbent> 0 100
+2. python summarise.py
+3. python figs2.py
+4. python models_cv.py ; python fig_pr.py
+5. python figs_new.py
+6. python fig_dT.py
+7. python tuned_cv.py
+8. python minis.py ; python framework.py ; python rend1.py framework
+9. python figS5_boxplot.py ; python figS2_workflow_mosaic.py ; python tableS1_mdea_lstar_replay.py
+Step 1 is the expensive part (100 seeds x 4 absorbents); split the seed range across processes if needed.
+
+MISSING / NOT INCLUDED
+----------------------
+- The builder scripts for Table S2 and Table S3, the script that assembled Table 9 into its final
+  layout, and the script that writes ../results/sel_points.json (needed by figS2_workflow_mosaic.py
+  and by Fig. S4 in figs2.py) were not kept. Their logic is described in the Methods and SI.
+- Graphical abstract: made with a separate drawing helper; not included.
