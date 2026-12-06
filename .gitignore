@@ -1,0 +1,12 @@
+# Run-level experimental data: never commit (available on request)
+*.xlsx
+*.xls
+data/RPB_2_runs_EXP_data*
+
+# Generated outputs
+code/results/
+code/figs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

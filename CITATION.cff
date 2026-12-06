@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this archive."
+title: "Experimental design sufficiency for amine-based biogas upgrading in a rotating packed bed: code and condition-level data"
+authors:
+  - family-names: Parvini
+    given-names: Saharsadat
+    affiliation: "Department of Environmental Engineering, Istanbul Technical University"
+    orcid: "https://orcid.org/0009-0002-8143-470X"
+  - family-names: Uyak
+    given-names: Vedat
+    affiliation: "Department of Environmental Engineering, Istanbul Technical University"
+license: MIT
+version: "1.0"
